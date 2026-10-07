@@ -109,7 +109,7 @@ export const projects = [
     ],
     techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "AI Copilot", "WhatsApp API", "WebSockets"],
     githubUrl: "https://github.com/Prashant950?tab=repositories",
-    liveUrl: "https://aiviqone.com/",
+    liveUrl: "https://aiviqonetech.vercel.app/",
     stats: { pipeline: "Omnichannel CRM", sync: "WhatsApp Live", security: "RBAC & SOC-2" }
   },
   {

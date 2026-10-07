@@ -291,7 +291,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap' }}>
                     <span style={{ fontWeight: '700', fontSize: '13px', color: '#000000' }}>
                       AIVIQONE – All-in-One CRM & Omnichannel Business Automation Platform{' '}
-                      <a href="https://aiviqone.com/" target="_blank" rel="noreferrer" style={{ color: '#000000', textDecoration: 'underline', fontWeight: '700' }}>
+                      <a href="https://aiviqonetech.vercel.app/" target="_blank" rel="noreferrer" style={{ color: '#000000', textDecoration: 'underline', fontWeight: '700' }}>
                         [Live Demo]
                       </a>
                     </span>

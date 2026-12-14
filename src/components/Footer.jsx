@@ -1,18 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  ArrowUp, 
-  Mail, 
+import {
+  ArrowUp,
+  Mail,
   MapPin,
   Clock,
-  Sparkles,
-  ExternalLink,
   Phone
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from './SocialIcons';
 import { personalData } from '../data/portfolioData';
+import { useRouter } from '../context/RouterContext';
 
 export default function Footer() {
   const [time, setTime] = useState('');
+  const { navigate } = useRouter();
 
   useEffect(() => {
     const updateTime = () => {
@@ -34,6 +34,11 @@ export default function Footer() {
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleLink = (e, to) => {
+    e.preventDefault();
+    navigate(to);
   };
 
   return (
@@ -63,19 +68,6 @@ export default function Footer() {
 
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         <style>{`
-          .footer-cta-card {
-            border-radius: 1.25rem;
-            padding: 2.25rem 2.5rem;
-            background: var(--bg-card);
-            border: 1px solid var(--border-glow);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            margin-bottom: 3.5rem;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
-          }
           .footer-main-grid {
             display: grid;
             grid-template-columns: 1.4fr 0.9fr 0.9fr 1.2fr;
@@ -120,15 +112,6 @@ export default function Footer() {
             }
           }
           @media (max-width: 640px) {
-            .footer-cta-card {
-              padding: 1.5rem !important;
-              flex-direction: column !important;
-              text-align: center !important;
-            }
-            .footer-cta-actions {
-              width: 100% !important;
-              justify-content: center !important;
-            }
             .footer-main-grid {
               grid-template-columns: 1fr !important;
               gap: 2rem !important;
@@ -141,8 +124,6 @@ export default function Footer() {
             }
           }
         `}</style>
-
-       
 
         {/* 4-Column Main Footer Grid */}
         <div className="footer-main-grid">
@@ -204,12 +185,13 @@ export default function Footer() {
               Navigation
             </h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-              <a href="#home" className="footer-link-item">Home Overview</a>
-              <a href="#about" className="footer-link-item">Architecture Bento</a>
-              <a href="#experience" className="footer-link-item">Work Experience</a>
-              <a href="#projects" className="footer-link-item">Featured Projects</a>
-              <a href="#skills" className="footer-link-item">Technical Stack</a>
-              <a href="#education" className="footer-link-item">Education & Degrees</a>
+              <a href="/" onClick={(e) => handleLink(e, '/')} className="footer-link-item">Home Overview</a>
+              <a href="/about" onClick={(e) => handleLink(e, '/about')} className="footer-link-item">About Me</a>
+              <a href="/#experience" onClick={(e) => handleLink(e, '/#experience')} className="footer-link-item">Work Experience</a>
+              <a href="/projects" onClick={(e) => handleLink(e, '/projects')} className="footer-link-item">All Projects</a>
+              <a href="/#skills" onClick={(e) => handleLink(e, '/#skills')} className="footer-link-item">Technical Stack</a>
+              <a href="/#education" onClick={(e) => handleLink(e, '/#education')} className="footer-link-item">Education & Degrees</a>
+              <a href="/contact" onClick={(e) => handleLink(e, '/contact')} className="footer-link-item">Contact Page</a>
             </div>
           </div>
 
@@ -235,8 +217,8 @@ export default function Footer() {
             </h4>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', marginBottom: '1.25rem', fontSize: '0.86rem' }}>
-              <a 
-                href={`mailto:${personalData.email}`} 
+              <a
+                href={`mailto:${personalData.email}`}
                 style={{ color: 'var(--text-secondary)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.45rem' }}
                 onMouseEnter={(e) => e.currentTarget.style.color = 'var(--accent-cyan)'}
                 onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-secondary)'}
@@ -245,7 +227,7 @@ export default function Footer() {
                 <span>{personalData.email}</span>
               </a>
 
-              <a 
+              <a
                 href={`tel:${personalData.phones[0]}`}
                 style={{ color: 'var(--text-secondary)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.45rem' }}
                 onMouseEnter={(e) => e.currentTarget.style.color = 'var(--accent-cyan)'}
@@ -261,7 +243,6 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Social Icons Bar */}
             <div style={{ display: 'flex', gap: '0.55rem' }}>
               <a
                 href={personalData.linkedin}
@@ -304,9 +285,54 @@ export default function Footer() {
             </div>
           </div>
         </div>
-       
+
+        {/* Bottom Copyright & Back to Top */}
+        <div
+          className="footer-bottom-strip"
+          style={{
+            paddingTop: '1.75rem',
+            borderTop: '1px solid var(--border-subtle)',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            fontSize: '0.82rem',
+            color: 'var(--text-muted)',
+          }}
+        >
+          <div>
+            © {new Date().getFullYear()} Prashant Kumar Singh. Engineered with React & Framer Motion.
+          </div>
+
+          <button
+            onClick={scrollToTop}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+              padding: '0.45rem 0.9rem',
+              borderRadius: '9999px',
+              background: 'var(--bg-card)',
+              border: '1px solid var(--border-color)',
+              color: 'var(--text-secondary)',
+              fontSize: '0.8rem',
+              fontWeight: '600',
+              cursor: 'pointer',
+              transition: 'all 0.2s ease',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = 'var(--accent-cyan)';
+              e.currentTarget.style.color = 'var(--accent-cyan)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = 'var(--border-color)';
+              e.currentTarget.style.color = 'var(--text-secondary)';
+            }}
+          >
+            <span>Back to Top</span>
+            <ArrowUp size={14} />
+          </button>
+        </div>
       </div>
     </footer>
   );
 }
-

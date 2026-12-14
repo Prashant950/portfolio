@@ -28,7 +28,7 @@ export default function Experience() {
   };
 
   return (
-    <section id="experience" style={{ padding: '4.5rem 0', position: 'relative' }}>
+    <section id="experience" className="section-band-alt" style={{ padding: '4.75rem 0', position: 'relative' }}>
       <div className="container">
         <style>{`
           .exp-grid-2x2 {

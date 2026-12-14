@@ -53,7 +53,7 @@ export default function ProjectModal({ project, onClose }) {
             width: 2.2rem;
             height: 2.2rem;
             border-radius: 50%;
-            background: rgba(15, 23, 42, 0.85);
+            background: var(--bg-secondary);
             border: 1px solid var(--border-color);
             color: var(--text-primary);
             display: flex;
@@ -352,7 +352,7 @@ export default function ProjectModal({ project, onClose }) {
                 <Clock size={15} />
                 <span>Launching Soon 🚀</span>
               </div>
-            ) : (
+            ) : project.liveUrl && project.liveUrl !== '#' ? (
               <a
                 href={project.liveUrl}
                 target="_blank"
@@ -362,7 +362,7 @@ export default function ProjectModal({ project, onClose }) {
                 <ExternalLink size={14} />
                 <span>Open Live Website</span>
               </a>
-            )}
+            ) : null}
 
             <a
               href={project.githubUrl}

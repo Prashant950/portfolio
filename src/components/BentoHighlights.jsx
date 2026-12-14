@@ -1,15 +1,20 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Layers, 
-  Smartphone, 
-  ShieldCheck, 
-  Cloud, 
-  CreditCard, 
-  Sparkles
+import {
+  Layers,
+  Smartphone,
+  ShieldCheck,
+  Cloud,
+  CreditCard,
+  Sparkles,
+  ArrowRight
 } from 'lucide-react';
+import { SpotlightCard } from './MotionPrimitives';
+import { useRouter } from '../context/RouterContext';
 
-export default function BentoHighlights() {
+export default function BentoHighlights({ showAboutLink = false }) {
+  const { navigate } = useRouter();
+
   const bentoItems = [
     {
       span: 'col-span-12 lg:col-span-7',
@@ -74,7 +79,7 @@ export default function BentoHighlights() {
   ];
 
   return (
-    <section id="about" style={{ padding: '4.5rem 0', position: 'relative' }}>
+    <section id="about" className="section-band" style={{ padding: '4.75rem 0', position: 'relative' }}>
       <div className="container">
         {/* Section Header */}
         <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
@@ -88,7 +93,7 @@ export default function BentoHighlights() {
             <Sparkles size={14} />
             <span>ENGINEERING EXCELLENCE</span>
           </motion.div>
-          
+
           <motion.h2
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -111,7 +116,7 @@ export default function BentoHighlights() {
         </div>
 
         {/* Bento Grid */}
-        <div 
+        <div
           className="bento-layout-grid"
           style={{
             display: 'grid',
@@ -129,12 +134,13 @@ export default function BentoHighlights() {
           `}</style>
 
           {bentoItems.map((item, index) => (
-            <motion.div
+            <SpotlightCard
               key={item.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.08, duration: 0.4 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ delay: index * 0.08, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              spotlightColor={`${item.accentColor}22`}
               className="glass-panel bento-card-item"
               style={{
                 gridColumn: `span ${item.span.includes('col-span-7') ? 7 : item.span.includes('col-span-5') ? 5 : 4}`,
@@ -148,12 +154,12 @@ export default function BentoHighlights() {
                 background: `var(--bg-card), ${item.bgGlow}`,
                 border: '1px solid var(--border-color)',
                 boxShadow: '0 10px 30px -10px rgba(0, 0, 0, 0.2)',
-                transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+                transition: 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-3px)';
+                e.currentTarget.style.transform = 'translateY(-4px)';
                 e.currentTarget.style.borderColor = item.accentColor;
-                e.currentTarget.style.boxShadow = `0 15px 35px -10px ${item.accentColor}33`;
+                e.currentTarget.style.boxShadow = `0 18px 38px -10px ${item.accentColor}33`;
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'translateY(0)';
@@ -162,17 +168,16 @@ export default function BentoHighlights() {
               }}
             >
               <div>
-                {/* Top Row: Icon on Left, Badges neatly on Right */}
-                <div 
-                  style={{ 
-                    display: 'flex', 
-                    alignItems: 'center', 
-                    justifyContent: 'space-between', 
-                    gap: '0.75rem', 
-                    marginBottom: '1.25rem' 
+                {/* Top Row */}
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '0.75rem',
+                    marginBottom: '1.25rem'
                   }}
                 >
-                  {/* Glowing Icon Box */}
                   <div
                     style={{
                       width: '2.8rem',
@@ -190,7 +195,6 @@ export default function BentoHighlights() {
                     {item.icon}
                   </div>
 
-                  {/* Right Badges: Clean, symmetrical, never broken */}
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
                     <span
                       style={{
@@ -224,7 +228,6 @@ export default function BentoHighlights() {
                   </div>
                 </div>
 
-                {/* Title & Subtitle */}
                 <h3 style={{ fontSize: '1.25rem', fontWeight: '800', marginBottom: '0.3rem', color: 'var(--text-primary)', lineHeight: '1.3' }}>
                   {item.title}
                 </h3>
@@ -236,7 +239,6 @@ export default function BentoHighlights() {
                 </p>
               </div>
 
-              {/* Tags at bottom */}
               <div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: 'auto' }}>
                   {item.tags.map((tag) => (
@@ -257,9 +259,28 @@ export default function BentoHighlights() {
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </SpotlightCard>
           ))}
         </div>
+
+        {/* Link to full About Page when shown on Home */}
+        {showAboutLink && (
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            style={{ display: 'flex', justifyContent: 'center', marginTop: '2.5rem' }}
+          >
+            <button
+              onClick={() => navigate('/about')}
+              className="btn-secondary"
+              style={{ padding: '0.75rem 1.6rem', fontSize: '0.92rem' }}
+            >
+              <span>Read My Full Story & Engineering Approach</span>
+              <ArrowRight size={16} />
+            </button>
+          </motion.div>
+        )}
       </div>
     </section>
   );

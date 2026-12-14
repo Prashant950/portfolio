@@ -9,14 +9,14 @@ export const personalData = {
   whatsapp: "919506536127",
   linkedin: "https://www.linkedin.com/in/prashant-singh-436972240",
   github: "https://github.com/Prashant950?tab=repositories",
-  experienceYears: "2+",
+  experienceYears: "3+",
   openToWork: true,
   status: "Available for Full-Time Roles & High-Impact Projects",
   metrics: [
-    { label: "Years of Experience", value: "2+", icon: "Briefcase" },
-    { label: "Production & Client Projects", value: "8+", icon: "FolderGit2" },
-    { label: "GitHub Repositories", value: "15+", icon: "GitBranch" },
-    { label: "API & Uptime Reliability", value: "99.9%", icon: "Zap" },
+    { label: "Years of modern engineering", value: "3+", icon: "Briefcase" },
+    { label: "Production & client solutions", value: "14+", icon: "FolderGit2" },
+    { label: "GitHub repositories shipped", value: "15+", icon: "GitBranch" },
+    { label: "API & uptime reliability", value: "99.9%", icon: "Zap" },
   ]
 };
 
@@ -92,6 +92,107 @@ export const workExperience = [
 ];
 
 export const projects = [
+  {
+    id: "aa-design-construction",
+    title: "AA Design & Construction Pvt. Ltd.",
+    subtitle: "Pan-India Retail Fit-Out & Luxury Showroom Specialists",
+    category: "Web Apps",
+    badge: "Retail & Architecture",
+    featured: true,
+    image: "/projects/aa-design.jpg",
+    description: "Luxury retail fit-out and commercial construction web platform showcasing flagship EBOs, shop-in-shops, mall kiosks, and pan-India showrooms built for high footfall and lasting brand recall.",
+    features: [
+      "Full-bleed luxury retail showroom hero slider with interactive slide indicators.",
+      "Dedicated pan-India EBO, shop-in-shop, and mall kiosk fit-out service showcase.",
+      "Direct WhatsApp inquiry widget and instant project consultation workflow.",
+      "Responsive editorial layout crafted for high-impact brand presentation."
+    ],
+    techStack: ["React.js", "Tailwind CSS", "Framer Motion", "JavaScript (ES6+)", "WhatsApp API"],
+    githubUrl: "https://github.com/Prashant950?tab=repositories",
+    liveUrl: "https://aadesignconstruction.vercel.app/",
+    stats: { scope: "Pan-India Rollouts", specialty: "Flagship EBOs", inquiry: "WhatsApp Live" }
+  },
+  {
+    id: "real-estate-square",
+    title: "Real Estate Square",
+    subtitle: "Luxury Properties & Complete Property Management",
+    category: "Full Stack",
+    badge: "Real Estate & PropTech",
+    featured: true,
+    image: "/projects/real-estate-square.jpg",
+    description: "Modern luxury real estate and property management portal serving Gurugram, DLF Phase 1, Golf Course Road, and South Delhi across sales, leasing, turnkey constructions, and commercial investments.",
+    features: [
+      "Interactive property showcase carousel for turnkey hybrid designer floors and villas.",
+      "Multi-section portal covering Properties, About Us, Current Projects, and Why Us.",
+      "Lead capture and instant WhatsApp property consultation integration.",
+      "High-contrast luxury architectural typography with smooth slide navigation."
+    ],
+    techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "Vercel Deploy"],
+    githubUrl: "https://github.com/Prashant950?tab=repositories",
+    liveUrl: "https://realestatesquare.vercel.app/",
+    stats: { regions: "Gurugram & South Delhi", legacy: "Legacy Since 1985", model: "Turnkey & Leasing" }
+  },
+  {
+    id: "novora-retail",
+    title: "NOVORA – Retail Branding & Fit-Out",
+    subtitle: "Turnkey Retail Environments, Signage & Fixtures",
+    category: "Web Apps",
+    badge: "Retail & Manufacturing",
+    featured: true,
+    image: "/projects/novora.jpg",
+    description: "Turnkey retail branding, fixture manufacturing, and fit-out platform delivering end-to-end store environments with a 120,000 sq.ft manufacturing facility and pan-India rollout execution.",
+    features: [
+      "Single-point accountability showcase from custom design to factory production and installation.",
+      "Streamlined Request a Quote and Explore Services conversion flows.",
+      "Highlighting 120,000 sq.ft production capacity and nationwide brand rollouts.",
+      "Clean editorial dark-and-gold visual hierarchy optimized for enterprise clients."
+    ],
+    techStack: ["React.js", "Tailwind CSS", "Framer Motion", "JavaScript (ES6+)", "Responsive UI"],
+    githubUrl: "https://github.com/Prashant950?tab=repositories",
+    liveUrl: "https://novoraretail.in/",
+    stats: { factory: "120,000 Sq.Ft Factory", execution: "Pan-India Rollouts", model: "Single-Point Turnkey" }
+  },
+  {
+    id: "unique-digital-tech",
+    title: "Unique Digital Tech",
+    subtitle: "Digital Marketing, AI & Scalable Cloud Solutions",
+    category: "Full Stack",
+    badge: "AI & Cloud Agency",
+    featured: true,
+    image: "/projects/unique-digital-tech.jpg",
+    description: "Full-service software engineering, AI search optimization, mobile application, and cloud architecture platform built to help startups and established enterprises scale sustainable digital growth.",
+    features: [
+      "Enterprise SaaS, custom business software, and cloud architecture service showcase.",
+      "AI search optimization and performance-driven digital marketing workflows.",
+      "Interactive service dropdown navigation and instant free consultation booking.",
+      "Sleek dark studio aesthetic with high-converting sprint availability indicators."
+    ],
+    techStack: ["React.js", "Node.js", "Cloud Architecture", "Tailwind CSS", "Framer Motion"],
+    githubUrl: "https://github.com/Prashant950?tab=repositories",
+    liveUrl: "https://uniquedigitaltech.com/",
+    stats: { focus: "AI & Cloud Engineering", delivery: "Web & Mobile Apps", cta: "Free Consultation" }
+  },
+  {
+    id: "acharya-rekhaa-astrology",
+    title: "Acharya Rekhaa – Vedic Astrology",
+    subtitle: "Janam Kundli Reading, Planetary Dasha & Vedic Remedies",
+    category: "Full Stack",
+    badge: "Astrology • Coming Soon",
+    featured: true,
+    isComingSoon: true,
+    image: "/projects/acharya-rekhaa.jpg",
+    description: "Vedic Jyotish consultation and spiritual commerce platform offering accurate Janam Kundli reading, planetary Dasha insights, appointment booking, and curated Vedic remedies tailored to birth charts.",
+    features: [
+      "Interactive Vedic Jyotish planetary wheel visualization and consultation flow.",
+      "Dedicated Appointment scheduling and Remedies Shop experience.",
+      "Janam Kundli analysis, planetary Dasha insights, and personalized remedy guides.",
+      "Warm heritage-inspired dark maroon and gold aesthetic with responsive UI."
+    ],
+    techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "Framer Motion", "Appointment Booking"],
+    githubUrl: "https://github.com/Prashant950?tab=repositories",
+    liveUrl: "#",
+    stats: { domain: "Vedic Jyotish", modules: "Consult + Shop", status: "Coming Soon 🚀" }
+  },
   {
     id: "aiviqone-crm",
     title: "AIVIQONE Sales CRM & Intelligence",

@@ -1,14 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
-  Download,
+  FileText,
   MapPin,
   CheckCircle2,
   Zap,
-  Sparkles
+  Sparkles,
+  MessageSquare
 } from 'lucide-react';
 import { personalData } from '../data/portfolioData';
+import { RevealLine } from './MotionPrimitives';
+import { useRouter } from '../context/RouterContext';
 import confetti from 'canvas-confetti';
 
 const roleKeywords = [
@@ -21,6 +24,7 @@ const roleKeywords = [
 
 export default function Hero({ onOpenResume }) {
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
+  const { navigate } = useRouter();
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -54,7 +58,6 @@ export default function Hero({ onOpenResume }) {
       }}
     >
       <div className="container" style={{ position: 'relative', zIndex: 10, width: '100%' }}>
-        {/* Responsive Grid layout for Hero */}
         <div
           className="hero-grid"
           style={{
@@ -80,7 +83,7 @@ export default function Hero({ onOpenResume }) {
                 margin-top: 1rem;
                 margin-bottom: 2rem;
                 display: flex;
-                justifyContent: center;
+                justify-content: center;
               }
               .hero-photo-card {
                 max-width: 290px !important;
@@ -96,7 +99,15 @@ export default function Hero({ onOpenResume }) {
                 left: -6px !important;
                 bottom: -28px !important;
               }
+            }
             @media (max-width: 640px) {
+              .hero-cta-group {
+                width: 100%;
+              }
+              .hero-cta-group > button {
+                flex: 1 1 auto;
+                justify-content: center;
+              }
               .hero-specialized-wrapper {
                 gap: 0.35rem !important;
                 font-size: 0.78rem !important;
@@ -129,7 +140,7 @@ export default function Hero({ onOpenResume }) {
           <div>
             {/* OriginKit Style Glowing Badge */}
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
               style={{ marginBottom: '1rem' }}
@@ -140,35 +151,32 @@ export default function Hero({ onOpenResume }) {
               </div>
             </motion.div>
 
-            {/* Main Headline */}
-            <motion.h1
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.1 }}
+            {/* Kinetic Editorial Main Headline */}
+            <h1
               style={{
-                fontSize: 'clamp(1.75rem, 3.2vw, 2.75rem)',
+                fontSize: 'clamp(1.8rem, 3.3vw, 2.85rem)',
                 fontWeight: '800',
-                lineHeight: '1.22',
+                lineHeight: '1.2',
                 letterSpacing: '-0.02em',
                 marginBottom: '1rem',
               }}
             >
-              <span style={{ display: 'block', color: 'var(--text-primary)' }}>
+              <RevealLine delay={0.06} style={{ color: 'var(--text-primary)' }}>
                 Building Scalable Web
-              </span>
-              <span className="gradient-text" style={{ display: 'block' }}>
+              </RevealLine>
+              <RevealLine delay={0.14} className="gradient-text">
                 Your Ideas Are Everywhere.
-              </span>
-              <span style={{ color: 'var(--accent-cyan)', display: 'block' }}>
+              </RevealLine>
+              <RevealLine delay={0.22} style={{ color: 'var(--accent-cyan)' }}>
                 Your Code Should Be Flawless.
-              </span>
-            </motion.h1>
+              </RevealLine>
+            </h1>
 
-            {/* Rotating Role Badge - Always in one line */}
+            {/* Rotating Role Badge with smooth AnimatePresence */}
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.15 }}
+              transition={{ duration: 0.4, delay: 0.22 }}
               className="hero-specialized-wrapper"
               style={{
                 display: 'inline-flex',
@@ -185,35 +193,37 @@ export default function Hero({ onOpenResume }) {
               <span className="hero-specialized-label" style={{ color: 'var(--text-secondary)', whiteSpace: 'nowrap', flexShrink: 0 }}>
                 Specialized in:
               </span>
-              <motion.span
-                key={currentRoleIndex}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.25 }}
-                className="hero-specialized-badge"
-                style={{
-                  color: 'var(--accent-cyan)',
-                  background: 'var(--badge-bg)',
-                  padding: '0.2rem 0.75rem',
-                  borderRadius: '0.5rem',
-                  border: '1px solid var(--badge-border)',
-                  fontFamily: 'Outfit, sans-serif',
-                  fontWeight: '600',
-                  fontSize: '0.9rem',
-                  whiteSpace: 'nowrap',
-                  display: 'inline-block'
-                }}
-              >
-                {roleKeywords[currentRoleIndex]}
-              </motion.span>
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={currentRoleIndex}
+                  initial={{ opacity: 0, y: 8, filter: 'blur(4px)' }}
+                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  exit={{ opacity: 0, y: -8, filter: 'blur(4px)' }}
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                  className="hero-specialized-badge"
+                  style={{
+                    color: 'var(--accent-cyan)',
+                    background: 'var(--badge-bg)',
+                    padding: '0.2rem 0.75rem',
+                    borderRadius: '0.5rem',
+                    border: '1px solid var(--badge-border)',
+                    fontFamily: 'Outfit, sans-serif',
+                    fontWeight: '600',
+                    fontSize: '0.9rem',
+                    whiteSpace: 'nowrap',
+                    display: 'inline-block'
+                  }}
+                >
+                  {roleKeywords[currentRoleIndex]}
+                </motion.span>
+              </AnimatePresence>
             </motion.div>
 
             {/* Short Bio */}
             <motion.p
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.2 }}
+              transition={{ duration: 0.4, delay: 0.28 }}
               style={{
                 fontSize: '0.96rem',
                 color: 'var(--text-secondary)',
@@ -225,53 +235,72 @@ export default function Hero({ onOpenResume }) {
               {personalData.bio}
             </motion.p>
 
-            {/* CTA Action Buttons */}
+            {/* HR-First CTA Action Cluster */}
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              className="hero-cta-group"
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.25 }}
+              transition={{ duration: 0.4, delay: 0.34 }}
               style={{
                 display: 'flex',
                 flexWrap: 'wrap',
                 alignItems: 'center',
-                gap: '0.85rem',
+                gap: '0.75rem',
                 marginBottom: '1.75rem',
               }}
             >
-              <a
-                href="#projects"
+              <button
+                onClick={() => {
+                  triggerConfetti();
+                  navigate('/projects');
+                }}
                 className="btn-primary"
-                onClick={triggerConfetti}
-                style={{ fontSize: '0.92rem', padding: '0.75rem 1.6rem' }}
+                style={{ fontSize: '0.92rem', padding: '0.75rem 1.55rem' }}
               >
                 <span>Explore Projects</span>
                 <ArrowRight size={17} />
-              </a>
+              </button>
 
-              {/* <button
-                onClick={onOpenResume}
+              {onOpenResume && (
+                <button
+                  onClick={onOpenResume}
+                  className="btn-secondary"
+                  style={{ fontSize: '0.9rem', padding: '0.75rem 1.35rem' }}
+                >
+                  <FileText size={16} />
+                  <span>View CV</span>
+                </button>
+              )}
+
+              <button
+                onClick={() => navigate('/contact')}
                 className="btn-secondary"
-                style={{ fontSize: '0.92rem', padding: '0.75rem 1.4rem' }}
+                style={{
+                  fontSize: '0.9rem',
+                  padding: '0.75rem 1.35rem',
+                  borderColor: 'rgba(16, 185, 129, 0.35)',
+                }}
               >
-                <Download size={17} />
-                <span>View / Download Resume</span> */}
-              {/* </button> */}
+                <MessageSquare size={15} color="#10b981" />
+                <span>Hire / Contact</span>
+              </button>
             </motion.div>
 
             {/* Trust badge */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.4, delay: 0.3 }}
+              transition={{ duration: 0.4, delay: 0.4 }}
               style={{
                 display: 'flex',
                 alignItems: 'center',
+                flexWrap: 'wrap',
                 gap: '0.85rem',
                 fontSize: '0.82rem',
                 color: 'var(--text-muted)',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: '#10b981', fontWeight: '600' }}>
                 <CheckCircle2 size={15} color="#10b981" />
                 <span>Immediate Joining</span>
               </div>
@@ -286,9 +315,9 @@ export default function Hero({ onOpenResume }) {
           {/* Right Column: Raised Portrait Photo Card with Centered Frame */}
           <motion.div
             className="hero-photo-wrapper"
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
+            initial={{ opacity: 0, scale: 0.94, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
             style={{
               position: 'relative',
               display: 'flex',
@@ -297,7 +326,9 @@ export default function Hero({ onOpenResume }) {
             }}
           >
             {/* Outer Glowing Gradient Ring */}
-            <div
+            <motion.div
+              animate={{ opacity: [0.6, 0.85, 0.6], scale: [0.98, 1.03, 0.98] }}
+              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
               style={{
                 position: 'absolute',
                 width: '100%',
@@ -305,14 +336,15 @@ export default function Hero({ onOpenResume }) {
                 height: '420px',
                 borderRadius: '2rem',
                 background: 'linear-gradient(135deg, rgba(0, 210, 255, 0.35) 0%, rgba(0, 112, 243, 0.2) 50%, transparent 100%)',
-                filter: 'blur(30px)',
-                opacity: 0.75,
+                filter: 'blur(32px)',
                 zIndex: 1,
               }}
             />
 
             {/* User Photo Frame Container */}
-            <div
+            <motion.div
+              whileHover={{ y: -4 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 20 }}
               className="glass-panel hero-photo-card"
               style={{
                 position: 'relative',
@@ -335,7 +367,6 @@ export default function Hero({ onOpenResume }) {
                   background: 'linear-gradient(180deg, rgba(15, 23, 42, 0.8) 0%, rgba(3, 7, 18, 0.95) 100%)',
                 }}
               >
-                {/* Real User Photo centered on subject pose */}
                 <img
                   src="/prashant_photo.png"
                   alt="Prashant Kumar Singh - Full Stack Developer"
@@ -424,7 +455,7 @@ export default function Hero({ onOpenResume }) {
                 </div>
               </motion.div>
 
-              {/* Floating Badge 2: Positioned lower to never overlap the name tag */}
+              {/* Floating Badge 2 */}
               <motion.div
                 className="hero-floating-badge-2"
                 animate={{ y: [0, 5, 0] }}
@@ -450,14 +481,14 @@ export default function Hero({ onOpenResume }) {
                 </div>
                 <div>
                   <div style={{ fontSize: '0.8rem', fontWeight: '700', color: 'var(--text-primary)' }}>
-                    2+ Years Exp
+                    3+ Years Exp
                   </div>
                   <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
                     Active Engineer
                   </div>
                 </div>
               </motion.div>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>

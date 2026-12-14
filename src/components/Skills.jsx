@@ -36,7 +36,7 @@ export default function Skills() {
   };
 
   return (
-    <section id="skills" style={{ padding: '4.5rem 0', position: 'relative' }}>
+    <section id="skills" className="section-band-alt" style={{ padding: '4.75rem 0', position: 'relative' }}>
       <div className="container">
         <style>{`
           @media (max-width: 640px) {
@@ -127,7 +127,7 @@ export default function Skills() {
           className="skills-responsive-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))',
             gap: '1rem',
             marginBottom: '3rem',
           }}
@@ -216,7 +216,7 @@ export default function Skills() {
             <span>Engineering Mindset & Soft Skills</span>
           </h3>
 
-          <div className="soft-skills-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.85rem' }}>
+          <div className="soft-skills-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.85rem' }}>
             {skillsData.softSkills.map((softSkill, i) => (
               <div
                 key={i}

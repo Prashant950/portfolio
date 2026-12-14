@@ -10,6 +10,7 @@ export default function FloatingWhatsApp() {
 
   return (
     <div
+      className="whatsapp-float-wrapper"
       style={{
         position: 'fixed',
         bottom: '28px',
@@ -21,6 +22,12 @@ export default function FloatingWhatsApp() {
       }}
     >
       <style>{`
+        @media (max-width: 640px) {
+          .whatsapp-float-wrapper {
+            bottom: 18px !important;
+            right: 16px !important;
+          }
+        }
         @keyframes whatsapp-ripple {
           0% {
             transform: scale(0.95);

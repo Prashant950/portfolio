@@ -1,20 +1,28 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Send, 
-  Check, 
-  Copy, 
-  MessageSquare, 
-  PhoneCall
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  Check,
+  Copy,
+  MessageSquare,
+  Sparkles
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from './SocialIcons';
 import { personalData } from '../data/portfolioData';
+import { SpotlightCard } from './MotionPrimitives';
 import confetti from 'canvas-confetti';
 
-export default function Contact() {
+const quickTopics = [
+  'Full-Time Engineering Role',
+  'Technical Interview Invite',
+  'Freelance / Contract Build',
+  'Architecture Consultation',
+];
+
+export default function Contact({ hideHeader = false }) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -35,7 +43,6 @@ export default function Contact() {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate API delivery
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSubmitted(true);
@@ -46,16 +53,19 @@ export default function Contact() {
         colors: ['#00d2ff', '#0070f3', '#10b981', '#ffffff']
       });
 
-      // Reset form after a few seconds
       setTimeout(() => {
         setIsSubmitted(false);
         setFormData({ name: '', email: '', subject: '', message: '' });
       }, 5000);
-    }, 1200);
+    }, 1000);
   };
 
   return (
-    <section id="contact" style={{ padding: '4.5rem 0', position: 'relative' }}>
+    <section
+      id="contact"
+      className={hideHeader ? undefined : 'section-band-alt'}
+      style={{ padding: hideHeader ? '1rem 0 4rem 0' : '4.75rem 0', position: 'relative' }}
+    >
       <div className="container">
         <style>{`
           @media (max-width: 992px) {
@@ -73,44 +83,46 @@ export default function Contact() {
         `}</style>
 
         {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="originkit-pill"
-            style={{ marginBottom: '1rem' }}
-          >
-            <MessageSquare size={14} />
-            <span>LET'S CONNECT</span>
-          </motion.div>
+        {!hideHeader && (
+          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="originkit-pill"
+              style={{ marginBottom: '1rem' }}
+            >
+              <MessageSquare size={14} />
+              <span>LET'S CONNECT</span>
+            </motion.div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.6rem)', fontWeight: '800', marginBottom: '0.75rem' }}
-          >
-            Get In Touch for <span className="gradient-text">Opportunities</span>
-          </motion.h2>
+            <motion.h2
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.6rem)', fontWeight: '800', marginBottom: '0.75rem' }}
+            >
+              Get In Touch for <span className="gradient-text">Opportunities</span>
+            </motion.h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            style={{ color: 'var(--text-secondary)', maxWidth: '640px', margin: '0 auto', fontSize: '0.96rem', lineHeight: '1.6' }}
-          >
-            Interested in discussing a Full-Time Role, Freelance Contract, or High-Impact Engineering Challenge? Let's talk!
-          </motion.p>
-        </div>
+            <motion.p
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              style={{ color: 'var(--text-secondary)', maxWidth: '640px', margin: '0 auto', fontSize: '0.96rem', lineHeight: '1.6' }}
+            >
+              Interested in discussing a Full-Time Role, Freelance Contract, or High-Impact Engineering Challenge? Let's talk!
+            </motion.p>
+          </div>
+        )}
 
-        <div 
+        <div
           className="contact-responsive-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
             gap: '2rem',
             alignItems: 'start',
           }}
@@ -118,7 +130,7 @@ export default function Contact() {
           {/* Left Column: Direct Contact Info & Quick Actions */}
           <div>
             {/* Status Card */}
-            <motion.div
+            <SpotlightCard
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -140,7 +152,7 @@ export default function Contact() {
               <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: '1.6', margin: 0 }}>
                 {personalData.status}. Open to remote roles globally and on-site positions in India.
               </p>
-            </motion.div>
+            </SpotlightCard>
 
             {/* Contact Channels */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginBottom: '1.5rem' }}>
@@ -306,7 +318,7 @@ export default function Contact() {
           </div>
 
           {/* Right Column: Direct Message Form */}
-          <motion.div
+          <SpotlightCard
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -321,9 +333,42 @@ export default function Contact() {
             <h3 style={{ fontSize: '1.25rem', fontWeight: '800', marginBottom: '0.35rem', color: 'var(--text-primary)' }}>
               Send a Direct Message
             </h3>
-            <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>
-              Fill out this form and I will respond to your inquiry within 24 hours.
+            <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '1.15rem' }}>
+              Select a topic or fill out this form — I respond within 24 hours.
             </p>
+
+            {/* Quick HR Topic Chips */}
+            {!isSubmitted && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '1.2rem' }}>
+                {quickTopics.map((topic) => {
+                  const selected = formData.subject === topic;
+                  return (
+                    <button
+                      key={topic}
+                      type="button"
+                      onClick={() => setFormData({ ...formData, subject: topic })}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.3rem',
+                        padding: '0.32rem 0.72rem',
+                        borderRadius: '9999px',
+                        fontSize: '0.74rem',
+                        fontWeight: '600',
+                        cursor: 'pointer',
+                        background: selected ? 'var(--badge-bg)' : 'var(--bg-secondary)',
+                        border: selected ? '1px solid var(--accent-cyan)' : '1px solid var(--border-subtle)',
+                        color: selected ? 'var(--accent-cyan)' : 'var(--text-secondary)',
+                        transition: 'all 0.2s ease',
+                      }}
+                    >
+                      <Sparkles size={11} />
+                      <span>{topic}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
             {isSubmitted ? (
               <motion.div
@@ -471,7 +516,7 @@ export default function Contact() {
                 </button>
               </form>
             )}
-          </motion.div>
+          </SpotlightCard>
         </div>
       </div>
     </section>

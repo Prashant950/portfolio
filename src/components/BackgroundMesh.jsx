@@ -1,18 +1,24 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 export default function BackgroundMesh() {
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const rawX = useMotionValue(-400);
+  const rawY = useMotionValue(-400);
+
+  const springX = useSpring(rawX, { stiffness: 120, damping: 24, mass: 0.4 });
+  const springY = useSpring(rawY, { stiffness: 120, damping: 24, mass: 0.4 });
 
   useEffect(() => {
     const handleMouseMove = (e) => {
-      setMousePos({ x: e.clientX, y: e.clientY });
+      rawX.set(e.clientX - 300);
+      rawY.set(e.clientY - 300);
     };
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
+  }, [rawX, rawY]);
 
   return (
-    <div 
+    <div
       className="fixed inset-0 pointer-events-none overflow-hidden"
       style={{
         position: 'fixed',
@@ -27,32 +33,18 @@ export default function BackgroundMesh() {
         zIndex: 0,
       }}
     >
-      {/* Grid Pattern */}
-      <div 
-        className="bg-grid-pattern"
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          opacity: 0.6,
-        }}
-      />
-
-      {/* Mouse Spotlight */}
-      <div
+      {/* Hardware-accelerated Spring Mouse Spotlight (clean background without grid boxes) */}
+      <motion.div
         style={{
           position: 'absolute',
           borderRadius: '50%',
           width: '600px',
           height: '600px',
-          left: `${mousePos.x - 300}px`,
-          top: `${mousePos.y - 300}px`,
+          x: springX,
+          y: springY,
           background: 'radial-gradient(circle, var(--ambient-orb-2) 0%, rgba(0,0,0,0) 70%)',
-          filter: 'blur(40px)',
-          opacity: 0.6,
-          transition: 'transform 0.15s ease-out',
+          filter: 'blur(55px)',
+          opacity: 0.45,
           pointerEvents: 'none',
         }}
       />
@@ -61,14 +53,15 @@ export default function BackgroundMesh() {
       <div
         style={{
           position: 'absolute',
-          top: '-150px',
-          left: '-150px',
-          width: '700px',
-          height: '700px',
+          top: '-180px',
+          left: '-160px',
+          width: '680px',
+          height: '680px',
           borderRadius: '50%',
           background: 'radial-gradient(circle, var(--ambient-orb-1) 0%, rgba(0,0,0,0) 65%)',
-          filter: 'blur(80px)',
-          animation: 'pulse-slow 10s ease-in-out infinite alternate',
+          filter: 'blur(90px)',
+          opacity: 0.55,
+          animation: 'pulse-slow 12s ease-in-out infinite alternate',
           pointerEvents: 'none',
         }}
       />
@@ -77,30 +70,15 @@ export default function BackgroundMesh() {
       <div
         style={{
           position: 'absolute',
-          top: '40%',
-          right: '-150px',
-          width: '650px',
-          height: '650px',
+          top: '42%',
+          right: '-180px',
+          width: '620px',
+          height: '620px',
           borderRadius: '50%',
           background: 'radial-gradient(circle, var(--ambient-orb-2) 0%, rgba(0,0,0,0) 65%)',
-          filter: 'blur(80px)',
-          animation: 'pulse-slow 12s ease-in-out infinite alternate-reverse',
-          pointerEvents: 'none',
-        }}
-      />
-
-      {/* Ambient Orb 3 - Bottom */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: '-150px',
-          left: '30%',
-          width: '600px',
-          height: '600px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, var(--ambient-orb-1) 0%, rgba(0,0,0,0) 65%)',
-          filter: 'blur(90px)',
-          animation: 'pulse-slow 8s ease-in-out infinite alternate',
+          filter: 'blur(95px)',
+          opacity: 0.45,
+          animation: 'pulse-slow 14s ease-in-out infinite alternate-reverse',
           pointerEvents: 'none',
         }}
       />

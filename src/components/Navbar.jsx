@@ -1,16 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Sun, 
-  Moon, 
-  Menu, 
-  X, 
-  FileText, 
-  Sparkles, 
+import {
+  Sun,
+  Moon,
+  Menu,
+  X,
   ArrowUpRight,
   ChevronRight,
   PhoneCall,
-  Mail,
   Home,
   Layers,
   Briefcase,
@@ -21,48 +18,61 @@ import {
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
 import { personalData } from '../data/portfolioData';
+import { useRouter } from '../context/RouterContext';
 
-export default function Navbar({ theme, toggleTheme, onOpenResume }) {
+export default function Navbar({ theme, toggleTheme }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [scrollSection, setScrollSection] = useState('home');
+  const { currentPath, navigate } = useRouter();
 
   const navLinks = [
-    { label: 'Home', href: '#home', icon: <Home size={18} /> },
-    { label: 'About', href: '#about', icon: <Layers size={18} /> },
-    { label: 'Experience', href: '#experience', icon: <Briefcase size={18} /> },
-    { label: 'Projects', href: '#projects', icon: <FolderGit2 size={18} /> },
-    { label: 'Skills', href: '#skills', icon: <Zap size={18} /> },
-    { label: 'Education', href: '#education', icon: <GraduationCap size={18} /> },
-    { label: 'Contact', href: '#contact', icon: <MessageSquare size={18} /> },
+    { id: 'home', label: 'Home', to: '/', icon: <Home size={18} /> },
+    { id: 'about', label: 'About', to: '/about', icon: <Layers size={18} /> },
+    { id: 'experience', label: 'Experience', to: '/#experience', icon: <Briefcase size={18} /> },
+    { id: 'projects', label: 'Projects', to: '/projects', icon: <FolderGit2 size={18} /> },
+    { id: 'skills', label: 'Skills', to: '/#skills', icon: <Zap size={18} /> },
+    { id: 'education', label: 'Education', to: '/#education', icon: <GraduationCap size={18} /> },
+    { id: 'contact', label: 'Contact', to: '/contact', icon: <MessageSquare size={18} /> },
   ];
+
+  // Determine active nav id based on current route or home scroll position
+  const activeId =
+    currentPath === '/about'
+      ? 'about'
+      : currentPath === '/projects'
+      ? 'projects'
+      : currentPath === '/contact'
+      ? 'contact'
+      : scrollSection;
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
 
-      // Simple active section detector
-      const sections = navLinks.map(link => link.href.substring(1));
-      const scrollPosition = window.scrollY + 150;
+      if (currentPath !== '/') return;
 
-      for (const section of sections) {
+      const sectionIds = ['home', 'about', 'experience', 'projects', 'skills', 'education', 'contact'];
+      const scrollPosition = window.scrollY + 180;
+
+      for (const section of sectionIds) {
         const el = document.getElementById(section);
         if (el) {
           const top = el.offsetTop;
           const height = el.offsetHeight;
           if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(section);
+            setScrollSection(section);
             break;
           }
         }
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [currentPath]);
 
-  // Prevent background scroll when mobile menu is open
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = 'hidden';
@@ -74,17 +84,15 @@ export default function Navbar({ theme, toggleTheme, onOpenResume }) {
     };
   }, [mobileMenuOpen]);
 
-  const handleNavClick = (href) => {
+  const handleNavClick = (e, to) => {
+    e.preventDefault();
     setMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    navigate(to);
   };
 
   return (
     <>
-      <header 
+      <header
         style={{
           position: 'fixed',
           top: 0,
@@ -92,7 +100,7 @@ export default function Navbar({ theme, toggleTheme, onOpenResume }) {
           right: 0,
           zIndex: 99,
           width: '100%',
-          padding: isScrolled ? '0.65rem 0' : '1.1rem 0',
+          padding: isScrolled ? '0.65rem 0' : '1.05rem 0',
           backgroundColor: isScrolled ? 'var(--nav-bg)' : 'transparent',
           backdropFilter: isScrolled ? 'blur(16px)' : 'none',
           WebkitBackdropFilter: isScrolled ? 'blur(16px)' : 'none',
@@ -101,21 +109,24 @@ export default function Navbar({ theme, toggleTheme, onOpenResume }) {
           transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       >
-        <div 
+        <div
           className="container"
-          style={{ 
-            display: 'flex', 
-            alignItems: 'center', 
+          style={{
+            display: 'flex',
+            alignItems: 'center',
             justifyContent: 'space-between',
             gap: '1rem'
           }}
         >
           {/* Brand Logo */}
-          <a 
-            href="#home" 
+          <a
+            href="/"
+            onClick={(e) => handleNavClick(e, '/')}
             style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', textDecoration: 'none', color: 'inherit', flexShrink: 0 }}
           >
-            <div 
+            <motion.div
+              whileHover={{ scale: 1.06, rotate: -2 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 18 }}
               style={{
                 width: '2.4rem',
                 height: '2.4rem',
@@ -131,7 +142,7 @@ export default function Navbar({ theme, toggleTheme, onOpenResume }) {
               }}
             >
               <span>PS</span>
-            </div>
+            </motion.div>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <span style={{ fontWeight: '800', fontSize: '1rem', lineHeight: '1.2' }}>
                 Prashant <span style={{ color: 'var(--accent-cyan)' }}>Singh</span>
@@ -142,14 +153,14 @@ export default function Navbar({ theme, toggleTheme, onOpenResume }) {
             </div>
           </a>
 
-          {/* Desktop Navigation Links */}
-          <nav 
+          {/* Desktop Navigation Links with Framer Motion layoutId sliding pill */}
+          <nav
             className="desktop-nav"
             style={{
               display: 'none',
               alignItems: 'center',
-              gap: '0.35rem',
-              padding: '0.35rem 0.6rem',
+              gap: '0.25rem',
+              padding: '0.35rem 0.55rem',
               borderRadius: '9999px',
               background: 'var(--bg-card)',
               border: '1px solid var(--border-color)',
@@ -164,21 +175,22 @@ export default function Navbar({ theme, toggleTheme, onOpenResume }) {
               }
             `}</style>
             {navLinks.map((link) => {
-              const isActive = activeSection === link.href.substring(1);
+              const isActive = activeId === link.id;
               return (
                 <a
-                  key={link.label}
-                  href={link.href}
+                  key={link.id}
+                  href={link.to}
+                  onClick={(e) => handleNavClick(e, link.to)}
                   style={{
-                    padding: '0.45rem 0.95rem',
+                    position: 'relative',
+                    padding: '0.45rem 0.92rem',
                     borderRadius: '9999px',
-                    fontSize: '0.85rem',
-                    fontWeight: '500',
+                    fontSize: '0.84rem',
+                    fontWeight: isActive ? '700' : '500',
                     color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
-                    background: isActive ? 'var(--badge-bg)' : 'transparent',
-                    border: isActive ? '1px solid var(--badge-border)' : '1px solid transparent',
                     textDecoration: 'none',
-                    transition: 'all 0.2s ease',
+                    transition: 'color 0.2s ease',
+                    zIndex: 1,
                   }}
                   onMouseEnter={(e) => {
                     if (!isActive) e.currentTarget.style.color = 'var(--text-primary)';
@@ -187,6 +199,20 @@ export default function Navbar({ theme, toggleTheme, onOpenResume }) {
                     if (!isActive) e.currentTarget.style.color = 'var(--text-secondary)';
                   }}
                 >
+                  {isActive && (
+                    <motion.span
+                      layoutId="navbar-active-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        borderRadius: '9999px',
+                        background: 'var(--badge-bg)',
+                        border: '1px solid var(--badge-border)',
+                        zIndex: -1,
+                      }}
+                    />
+                  )}
                   {link.label}
                 </a>
               );
@@ -194,7 +220,7 @@ export default function Navbar({ theme, toggleTheme, onOpenResume }) {
           </nav>
 
           {/* Right Controls */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
             {/* Theme Switcher Toggle */}
             <button
               onClick={toggleTheme}
@@ -225,7 +251,8 @@ export default function Navbar({ theme, toggleTheme, onOpenResume }) {
 
             {/* Desktop-only Let's Talk Button */}
             <a
-              href="#contact"
+              href="/contact"
+              onClick={(e) => handleNavClick(e, '/contact')}
               className="btn-primary desktop-cta-btn"
               style={{
                 display: 'none',
@@ -263,11 +290,10 @@ export default function Navbar({ theme, toggleTheme, onOpenResume }) {
         </div>
       </header>
 
-      {/* Modern Slide-Over Navigation Drawer (Right to Left) */}
+      {/* Slide-Over Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <>
-            {/* Dark Blur Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -284,7 +310,6 @@ export default function Navbar({ theme, toggleTheme, onOpenResume }) {
               }}
             />
 
-            {/* Right Sliding Drawer */}
             <motion.aside
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
@@ -308,11 +333,10 @@ export default function Navbar({ theme, toggleTheme, onOpenResume }) {
                 overflowY: 'auto',
               }}
             >
-              {/* Drawer Top Bar */}
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.75rem', paddingBottom: '1rem', borderBottom: '1px solid var(--border-subtle)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                    <div 
+                    <div
                       style={{
                         width: '2.2rem',
                         height: '2.2rem',
@@ -361,15 +385,12 @@ export default function Navbar({ theme, toggleTheme, onOpenResume }) {
                 {/* Nav Links */}
                 <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
                   {navLinks.map((link) => {
-                    const isActive = activeSection === link.href.substring(1);
+                    const isActive = activeId === link.id;
                     return (
                       <a
-                        key={link.label}
-                        href={link.href}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          handleNavClick(link.href);
-                        }}
+                        key={link.id}
+                        href={link.to}
+                        onClick={(e) => handleNavClick(e, link.to)}
                         style={{
                           display: 'flex',
                           alignItems: 'center',
@@ -399,10 +420,10 @@ export default function Navbar({ theme, toggleTheme, onOpenResume }) {
               </div>
 
               {/* Drawer Bottom CTAs & Socials */}
-              <div style={{ paddingTop: '1.5rem', borderTop: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+              <div style={{ paddingTop: '1.5rem', borderTop: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                 <a
-                  href="#contact"
-                  onClick={() => setMobileMenuOpen(false)}
+                  href="/contact"
+                  onClick={(e) => handleNavClick(e, '/contact')}
                   className="btn-primary"
                   style={{
                     width: '100%',
@@ -416,7 +437,7 @@ export default function Navbar({ theme, toggleTheme, onOpenResume }) {
                 </a>
 
                 {/* Direct Social Links */}
-                <div style={{ display: 'flex', justifyContent: 'center', gap: '0.75rem', marginTop: '0.5rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'center', gap: '0.75rem', marginTop: '0.4rem' }}>
                   <a
                     href={personalData.linkedin}
                     target="_blank"

@@ -16,7 +16,7 @@ import { educationData, certificationsData } from '../data/portfolioData';
 
 export default function CertificationsEducation() {
   return (
-    <section id="education" style={{ padding: '5rem 0', position: 'relative' }}>
+    <section id="education" className="section-band" style={{ padding: '4.75rem 0', position: 'relative' }}>
       <div className="container">
         <style>{`
           .edu-responsive-grid {

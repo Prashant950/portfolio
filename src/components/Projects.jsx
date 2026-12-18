@@ -75,6 +75,13 @@ export default function Projects({
         color: '#f472b6',
       };
     }
+    if (text.includes('astrology') || text.includes('vedic')) {
+      return {
+        background: 'rgba(245, 158, 11, 0.14)',
+        borderColor: 'rgba(245, 158, 11, 0.45)',
+        color: '#fbbf24',
+      };
+    }
     if (text.includes('real estate') || text.includes('proptech')) {
       return {
         background: 'rgba(16, 185, 129, 0.12)',

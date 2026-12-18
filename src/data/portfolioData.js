@@ -93,6 +93,46 @@ export const workExperience = [
 
 export const projects = [
   {
+    id: "aiviqone-crm",
+    title: "AIVIQONE Sales CRM & Intelligence",
+    subtitle: "Modern AI-Driven Lead & Pipeline Command Center",
+    category: "Full Stack",
+    badge: "Enterprise SaaS",
+    featured: true,
+    image: "/projects/aiviqone.png",
+    description: "An AI-powered omnichannel sales CRM unifying leads, WhatsApp chats, pipeline stages, automated follow-ups, and real-time deal analytics.",
+    features: [
+      "Unified multichannel lead capture and real-time WhatsApp sync.",
+      "AI Copilot for automated lead qualification and smart follow-up suggestions.",
+      "Real-time deal pipeline with Kanban drag-and-drop workflow.",
+      "Enterprise SOC-2 compliant security and role-based access control (RBAC)."
+    ],
+    techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "AI Copilot", "WhatsApp API", "WebSockets"],
+    githubUrl: "https://github.com/Prashant950?tab=repositories",
+    liveUrl: "https://aiviqone.com/",
+    stats: { pipeline: "Omnichannel CRM", sync: "WhatsApp Live", security: "RBAC & SOC-2" }
+  },
+  {
+    id: "acharya-rekhaa-astrology",
+    title: "Acharya Rekhaa – Vedic Astrology",
+    subtitle: "Janam Kundli Reading, Planetary Dasha & Vedic Remedies",
+    category: "Full Stack",
+    badge: "Vedic Astrology",
+    featured: true,
+    image: "/projects/acharya-rekhaa.jpg",
+    description: "Vedic Jyotish consultation and spiritual commerce platform offering accurate Janam Kundli reading, planetary Dasha insights, appointment booking, and curated Vedic remedies tailored to birth charts.",
+    features: [
+      "Interactive Vedic Jyotish planetary wheel visualization and consultation flow.",
+      "Dedicated Appointment scheduling and Remedies Shop experience.",
+      "Janam Kundli analysis, planetary Dasha insights, and personalized remedy guides.",
+      "Warm heritage-inspired dark maroon and gold aesthetic with responsive UI."
+    ],
+    techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "Framer Motion", "Appointment Booking"],
+    githubUrl: "https://github.com/Prashant950?tab=repositories",
+    liveUrl: "https://rekhaa-astrologer.vercel.app/",
+    stats: { domain: "Vedic Jyotish", modules: "Consult + Shop", status: "Live Platform" }
+  },
+  {
     id: "aa-design-construction",
     title: "AA Design & Construction Pvt. Ltd.",
     subtitle: "Pan-India Retail Fit-Out & Luxury Showroom Specialists",
@@ -171,47 +211,6 @@ export const projects = [
     githubUrl: "https://github.com/Prashant950?tab=repositories",
     liveUrl: "https://uniquedigitaltech.com/",
     stats: { focus: "AI & Cloud Engineering", delivery: "Web & Mobile Apps", cta: "Free Consultation" }
-  },
-  {
-    id: "acharya-rekhaa-astrology",
-    title: "Acharya Rekhaa – Vedic Astrology",
-    subtitle: "Janam Kundli Reading, Planetary Dasha & Vedic Remedies",
-    category: "Full Stack",
-    badge: "Astrology • Coming Soon",
-    featured: true,
-    isComingSoon: true,
-    image: "/projects/acharya-rekhaa.jpg",
-    description: "Vedic Jyotish consultation and spiritual commerce platform offering accurate Janam Kundli reading, planetary Dasha insights, appointment booking, and curated Vedic remedies tailored to birth charts.",
-    features: [
-      "Interactive Vedic Jyotish planetary wheel visualization and consultation flow.",
-      "Dedicated Appointment scheduling and Remedies Shop experience.",
-      "Janam Kundli analysis, planetary Dasha insights, and personalized remedy guides.",
-      "Warm heritage-inspired dark maroon and gold aesthetic with responsive UI."
-    ],
-    techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "Framer Motion", "Appointment Booking"],
-    githubUrl: "https://github.com/Prashant950?tab=repositories",
-    liveUrl: "#",
-    stats: { domain: "Vedic Jyotish", modules: "Consult + Shop", status: "Coming Soon 🚀" }
-  },
-  {
-    id: "aiviqone-crm",
-    title: "AIVIQONE Sales CRM & Intelligence",
-    subtitle: "Modern AI-Driven Lead & Pipeline Command Center",
-    category: "Full Stack",
-    badge: "Enterprise SaaS",
-    featured: true,
-    image: "/projects/aiviqone.png",
-    description: "An AI-powered omnichannel sales CRM unifying leads, WhatsApp chats, pipeline stages, automated follow-ups, and real-time deal analytics.",
-    features: [
-      "Unified multichannel lead capture and real-time WhatsApp sync.",
-      "AI Copilot for automated lead qualification and smart follow-up suggestions.",
-      "Real-time deal pipeline with Kanban drag-and-drop workflow.",
-      "Enterprise SOC-2 compliant security and role-based access control (RBAC)."
-    ],
-    techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "AI Copilot", "WhatsApp API", "WebSockets"],
-    githubUrl: "https://github.com/Prashant950?tab=repositories",
-    liveUrl: "https://aiviqonetech.vercel.app/",
-    stats: { pipeline: "Omnichannel CRM", sync: "WhatsApp Live", security: "RBAC & SOC-2" }
   },
   {
     id: "godrive-self-drive",
